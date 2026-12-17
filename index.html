@@ -133,13 +133,12 @@
 <footer><div class="wrap">© 2026 Adli Trafik Uzmanı Levent Oğuz • Tel: 0545 689 69 64</div></footer>
 
 <script>
-const TEL = "905456896964";
-function waAc(metin){
-  const url = "https://whatsapp.com" + TEL + "&text=" + encodeURIComponent(metin);
-  window.open(url, "_blank");
+function waAc(m){
+  var u = "https://whatsapp.com" + encodeURIComponent(m);
+  window.open(u, "_blank");
 }
 function waDirekt(){
-  waAc("Merhaba Levent Bey, trafik kazası dosyam hakkında uzman görüşü almak istiyorum.");
+  waAc("Merhaba Levent Bey, trafik kazasi dosyam hakkinda uzman gorusu almak istiyorum.");
 }
 function turDegis(){
-  const t = document.getElementById("tur").value;
+  var t = document.getElementById("tur").value;
