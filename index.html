@@ -3,152 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Levent Oğuz | Adli Trafik Uzmanı & Kaza Tazminat Danışmanlığı</title>
-<meta name="description" content="Adli Trafik Uzmanı Levent Oğuz ile trafik kazası sonrası kusur oranı analizi, araç değer kaybı, ticari kazanç ve gün kaybı tazminat haklarınızı bilimsel raporlarla koruyun.">
+<title>Levent Oğuz | Adli Trafik Uzmanı & Değer Kaybı Hesaplama</title>
+<meta name="description" content="Adli Trafik Uzmanı Levent Oğuz ile araç değer kaybı, ticari araç gün ve kazanç kaybı hesaplama, kaza animasyonu ve adli kusur analizi. İletişim: 0545 689 69 64">
 <style>
-  :root {
-    --navy: #0f172a;
-    --blue: #1e3a8a;
-    --blue-light: #eff6ff;
-    --gold: #f59e0b;
-    --gold-hover: #d97706;
-    --green: #16a34a;
-    --green-hover: #15803d;
-    --bg: #f8fafc;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
+  :root { --navy:#0b132b; --blue:#1c2541; --accent:#3a506b; --gold:#f59e0b; --gold-d:#d97706; --green:#16a34a; --green-d:#15803d; --bg:#f8fafc; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  body { background:var(--bg); color:var(--text); line-height:1.6; }
+  a { text-decoration:none; color:inherit; }
+  .container { max-width:1180px; margin:0 auto; padding:0 20px; }
+  .topbar { background:#050914; color:#cbd5e1; font-size:13px; padding:8px 0; border-bottom:1px solid #1e293b; }
+  .topbar .container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .topbar a { color:var(--gold); font-weight:700; }
+  header { background:#fff; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+  .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:76px; }
+  .logo { display:flex; align-items:center; gap:12px; }
+  .logo-badge { width:46px; height:46px; background:var(--navy); color:var(--gold); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:19px; border:2px solid var(--gold); }
+  .logo-name { font-size:20px; font-weight:800; color:var(--navy); display:block; line-height:1.1; }
+  .logo-role { font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:1px; }
+  nav { display:flex; gap:20px; font-size:14px; font-weight:600; color:#334155; }
+  nav a:hover { color:var(--gold-d); }
+  .btn-wa { background:var(--green); color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; font-weight:700; display:inline-flex; align-items:center; gap:8px; }
+  .btn-wa:hover { background:var(--green-d); }
+
+  /* Hero & Hesaplama */
+  .hero { background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 65%,var(--accent) 100%); color:#fff; padding:52px 0; }
+  .hero-top { text-align:center; max-width:840px; margin:0 auto 32px; }
+  .pill { display:inline-block; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.4); color:#fcd34d; font-size:12px; font-weight:700; padding:6px 14px; border-radius:50px; margin-bottom:12px; }
+  .hero h1 { font-size:35px; line-height:1.2; font-weight:800; margin-bottom:12px; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { font-size:15px; color:#e2e8f0; }
+
+  .calc-box { background:#fff; color:var(--text); border-radius:18px; padding:30px; box-shadow:0 20px 50px rgba(0,0,0,0.35); display:grid; grid-template-columns:1.15fr 0.85fr; gap:30px; align-items:start; }
+  .calc-title { font-size:20px; font-weight:800; color:var(--navy); margin-bottom:4px; }
+  .calc-sub { font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .fg { margin-bottom:12px; }
+  .fg label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:#334155; }
+  .fg input, .fg select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-family:inherit; background:#fff; color:var(--text); }
+  .btn-calc { width:100%; background:var(--navy); color:#fff; border:none; padding:13px; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; }
+  .res-panel { background:var(--navy); color:#fff; border-radius:14px; padding:24px; }
+  .res-panel h3 { font-size:17px; color:var(--gold); border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:12px; }
+  .res-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #1e293b; font-size:14px; }
+  .res-row strong { font-size:18px; color:var(--gold); }
+  .res-total { display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-size:16px; font-weight:700; }
+  .res-total strong { font-size:25px; color:#4ade80; }
+  .btn-send-wa { width:100%; background:var(--green); color:#fff; border:none; padding:14px; border-radius:10px; font-size:15px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+
+  /* Animasyon Bölümü */
+  .sim-sec { background:#0f172a; color:#fff; padding:60px 0; border-top:1px solid #1e293b; }
+  .sim-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+  .sim-card { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:16px; text-align:center; }
+  .sim-svg { width:100%; height:auto; border-radius:10px; background:#0b132b; display:block; }
+
+  /* Kaza Animasyon Keyframes */
+  @keyframes carA {
+    0% { transform: translateX(-140px); }
+    45% { transform: translateX(0px); }
+    55% { transform: translateX(-6px) rotate(-3deg); }
+    100% { transform: translateX(-6px) rotate(-3deg); }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.6; }
-  a { text-decoration: none; color: inherit; }
-  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-
-  /* Üst Bar */
-  .topbar { background: #020617; color: #cbd5e1; font-size: 13px; padding: 8px 0; border-bottom: 1px solid #1e293b; }
-  .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .topbar a { color: var(--gold); font-weight: 600; }
-
-  /* Header */
-  header { background: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; }
-  .logo { display: flex; align-items: center; gap: 12px; }
-  .logo-box { width: 44px; height: 44px; background: var(--blue); color: var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
-  .logo-title { font-size: 19px; font-weight: 800; color: var(--navy); display: block; line-height: 1.1; }
-  .logo-sub { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; }
-  nav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: #334155; }
-  nav a:hover { color: var(--blue); }
-  .btn-wa { background: var(--green); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
-  .btn-wa:hover { background: var(--green-hover); }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: #fff; padding: 70px 0; }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 40px; align-items: center; }
-  .badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fcd34d; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 50px; margin-bottom: 18px; }
-  .hero h1 { font-size: 40px; line-height: 1.2; font-weight: 800; margin-bottom: 18px; }
-  .hero h1 span { color: var(--gold); }
-  .hero p { font-size: 17px; color: #e2e8f0; margin-bottom: 28px; }
-  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
-  .btn-gold { background: var(--gold); color: #0f172a; padding: 14px 26px; border-radius: 8px; font-weight: 800; font-size: 15px; transition: 0.2s; }
-  .btn-gold:hover { background: var(--gold-hover); color: #fff; }
-  .btn-outline { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #fff; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); }
-  .stats strong { display: block; font-size: 22px; color: var(--gold); }
-  .stats span { font-size: 12px; color: #cbd5e1; }
-
-  /* Form Kartı */
-  .form-card { background: #fff; color: var(--text); padding: 28px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-  .form-card h2 { font-size: 20px; color: var(--navy); margin-bottom: 4px; }
-  .form-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-  .form-group { margin-bottom: 14px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
-  .btn-submit { width: 100%; background: var(--blue); color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .btn-submit:hover { background: var(--navy); }
-
-  /* Bölümler */
-  section.pad { padding: 70px 0; }
-  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
-  .sec-tag { color: var(--blue); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
-  .sec-head h2 { font-size: 32px; color: var(--navy); margin: 8px 0 12px; font-weight: 800; }
-  .sec-head p { color: var(--muted); font-size: 15px; }
-
-  /* Hizmet Kartları */
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .card { background: #fff; padding: 26px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-  .card-icon { width: 44px; height: 44px; background: var(--blue-light); color: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; margin-bottom: 16px; }
-  .card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
-  .card p { font-size: 14px; color: #475569; }
-
-  /* Hesaplama Aracı */
-  .calc-sec { background: var(--navy); color: #fff; padding: 70px 0; }
-  .calc-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-  .calc-box label { color: #cbd5e1; font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; }
-  .calc-box input, .calc-box select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; margin-bottom: 14px; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 24px; }
-  .res-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #1e293b; font-size: 14px; }
-  .res-row strong { font-size: 19px; color: var(--gold); }
-  .res-total { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; font-size: 16px; font-weight: 700; }
-  .res-total strong { font-size: 26px; color: #4ade80; }
-
-  /* Haklar & Profil */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .step-card { background: #fff; padding: 22px; border-radius: 12px; border: 1px solid var(--border); display: flex; gap: 16px; }
-  .step-num { width: 36px; height: 36px; background: var(--blue); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
-  .profile-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 36px; display: flex; align-items: center; gap: 28px; margin-top: 50px; }
-  .avatar { width: 96px; height: 96px; background: var(--navy); color: var(--gold); border: 4px solid #fde68a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; }
-
-  /* Footer */
-  footer { background: #020617; color: #94a3b8; padding: 48px 0 24px; font-size: 13px; }
-  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #1e293b; }
-  footer h4 { color: #fff; font-size: 16px; margin-bottom: 12px; }
-  footer ul { list-style: none; }
-  footer li { margin-bottom: 8px; }
-  .copy { text-align: center; padding-top: 20px; font-size: 12px; color: #64748b; }
-
-  @media (max-width: 900px) {
-    .hero-grid, .grid-3, .calc-box, .grid-2, .foot-grid { grid-template-columns: 1fr; }
-    nav { display: none; }
-    .profile-box { flex-direction: column; text-align: center; }
-    .hero h1 { font-size: 30px; }
+  @keyframes carB {
+    0% { transform: translateY(130px); }
+    45% { transform: translateY(0px); }
+    55% { transform: translateY(8px) rotate(6deg); }
+    100% { transform: translateY(8px) rotate(6deg); }
   }
+  @keyframes impactFlash {
+    0%, 42% { opacity: 0; transform: scale(0.3); }
+    48% { opacity: 1; transform: scale(1.3); }
+    65% { opacity: 0.8; transform: scale(1); }
+    100% { opacity: 0.6; transform: scale(1); }
+  }
+  @keyframes skidMark {
+    0%, 20% { stroke-dashoffset: 90; opacity: 0; }
+    45%, 100% { stroke-dashoffset: 0; opacity: 0.85; }
+  }
+  .anim-car-a { animation: carA 4.5s ease-out infinite; transform-origin: 185px 140px; }
+  .anim-car-b { animation: carB 4.5s ease-out infinite; transform-origin: 235px 155px; }
+  .anim-impact { animation: impactFlash 4.5s ease-out infinite; transform-origin: 215px 145px; }
+  .anim-skid { stroke-dasharray: 90; animation: skidMark 4.5s ease-out infinite; }
+
+  /* Galeri & Hizmetler */
+  section.pad { padding:64px 0; }
+  .sec-head { text-align:center; max-width:700px; margin:0 auto 40px; }
+  .sec-tag { color:var(--gold-d); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; }
+  .sec-head h2 { font-size:30px; color:var(--navy); margin:8px 0 10px; font-weight:800; }
+  .sec-head p { color:var(--muted); font-size:15px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .photo-card { background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.05); }
+  .photo-card img { width:100%; height:200px; object-fit:cover; display:block; background:#1e293b; }
+  .photo-body { padding:20px; }
+  .photo-body h3 { font-size:17px; color:var(--navy); margin-bottom:6px; }
+  .photo-body p { font-size:13px; color:#475569; }
+  .card { background:#fff; padding:24px; border-radius:14px; border:1px solid var(--border); box-shadow:0 4px 12px rgba(0,0,0,0.03); }
+  .c-icon { width:44px; height:44px; background:#fef3c7; color:var(--navy); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:21px; margin-bottom:14px; }
+  .card h3 { font-size:17px; color:var(--navy); margin-bottom:8px; }
+  .card p { font-size:14px; color:#475569; }
+
+  .expert-box { background:#fff; border:2px solid var(--gold); border-radius:16px; padding:32px; display:flex; align-items:center; gap:26px; margin-top:44px; }
+  .avatar { width:92px; height:92px; background:var(--navy); color:var(--gold); border:4px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; flex-shrink:0; }
+  .float-wa { position:fixed; bottom:20px; right:20px; background:var(--green); color:#fff; padding:13px 18px; border-radius:50px; font-weight:800; font-size:14px; box-shadow:0 8px 25px rgba(0,0,0,0.25); z-index:999; display:flex; align-items:center; gap:8px; }
+  footer { background:#050914; color:#94a3b8; padding:40px 0 22px; font-size:13px; }
+  .foot-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:30px; padding-bottom:26px; border-bottom:1px solid #1e293b; }
+  footer h4 { color:#fff; font-size:16px; margin-bottom:10px; }
+  footer ul { list-style:none; }
+  footer li { margin-bottom:7px; }
+  .copy { text-align:center; padding-top:18px; font-size:12px; color:#64748b; }
+  @media(max-width:900px){ .calc-box,.sim-grid,.grid-3,.foot-grid,.row-2{grid-template-columns:1fr;} nav{display:none;} .expert-box{flex-direction:column;text-align:center;} .hero h1{font-size:26px;} }
 </style>
 </head>
 <body>
+  <div class="topbar"><div class="container"><div>⚖️ Adli Trafik Teknik Analizi • Bilirkişi Standartlarında Kusur ve Tazminat Raporlaması</div><div>📞 <a href="tel:+905456896964">0545 689 69 64</a> | <a href="#hesaplama">Değer Kaybı Hesapla</a></div></div></div>
+  <header><div class="container nav-wrap"><a href="#" class="logo"><div class="logo-badge">LO</div><div><span class="logo-name">LEVENT OĞUZ</span><span class="logo-role">Adli Trafik Uzmanı</span></div></a><nav><a href="#hesaplama">Değer Kaybı Hesapla</a><a href="#animasyon">Kaza Simülasyonu</a><a href="#galeri">Kaza & Hasar Örnekleri</a><a href="#hizmetler">Hizmetlerimiz</a></nav><a href="#" onclick="openWA(event)" class="btn-wa">💬 WhatsApp Hattı</a></div></header>
 
-  <div class="topbar">
+  <section id="hesaplama" class="hero">
     <div class="container">
-      <div>⚖️ Bilimsel Kaza Analizi • Bilirkişi Standartlarında Teknik Raporlama</div>
-      <div>📞 <a href="tel:+905456896464">0545 689 64 64</a> | <a href="#basvuru">Ücretsiz Ön Değerlendirme</a></div>
-    </div>
-  </div>
-
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="logo">
-        <div class="logo-box">LO</div>
-        <div>
-          <span class="logo-title">LEVENT OĞUZ</span>
-          <span class="logo-sub">Adli Trafik Uzmanı</span>
-        </div>
-      </a>
-      <nav>
-        <a href="#hizmetler">Hizmetlerimiz</a>
-        <a href="#hesaplama">Değer Kaybı Hesapla</a>
-        <a href="#haklariniz">Kaza Sonrası Haklar</a>
-        <a href="#hakkimda">Uzman Profili</a>
-      </nav>
-      <a href="#" onclick="openDirectWA(event)" class="btn-wa">💬 Hızlı Danışın</a>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">🛡️ Adli Trafik Teknik Analiz ve Sigorta Tazminat Danışmanlığı</span>
-        <h1>Trafik Kazası Sonrası <span>Haklarınızı</span> Bilimsel Raporlarla Koruyun</h1>
-        <p>Hatalı kusur oranı tespitlerine itiraz, araç değer kaybı, ticari araç gün/kazanç kaybı ve sigorta şirketlerinden talep edilecek tüm maddi-bedeni tazminat süreçlerinde yanınızdayız.</p>
-        <div class="hero-btns">
-          <a href="#basvuru" class="btn-gold">Dosyanızı Ücretsiz İnceleyelim</a>
+      <div class="hero-top">
+        <span class="pill">🛡️ Adli Trafik Teknik Analiz & Sigorta Tazminat Danışmanlığı</span>
+        <h1>Aracınızın <span>Değer Kaybını</span> ve <span>Gün Kazanç Kaybını</span> Hemen Hesaplayın</h1>
