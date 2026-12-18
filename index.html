@@ -19,7 +19,7 @@
   nav{display:flex;gap:18px;font-size:14px;font-weight:700}
   .wa-btn{background:#16a34a;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer}
   .hero{background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;padding:38px 0}
-  .hero h1{text-align:center;font-size:30px;margin-bottom:8px}
+  .hero h1{text-align:center;font-size:29px;margin-bottom:8px}
   .hero h1 span{color:#f59e0b}
   .hero p.sub{text-align:center;color:#cbd5e1;margin-bottom:22px;font-size:15px}
   .box{background:#fff;color:#1e293b;border-radius:14px;padding:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;box-shadow:0 15px 35px rgba(0,0,0,.3)}
@@ -31,9 +31,10 @@
   .res{background:#0b132b;color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
   .res h3{color:#f59e0b;border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:10px}
   .r-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1e293b;font-size:14px}
-  .r-line strong{color:#f59e0b;font-size:17px}
+  .r-line strong{color:#f59e0b;font-size:16px}
   .r-tot{display:flex;justify-content:space-between;padding:12px 0;font-size:16px;font-weight:700}
   .r-tot strong{color:#4ade80;font-size:24px}
+  .uyari{background:#7f1d1d;color:#fecaca;padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px;display:none}
   .btn-wa-big{width:100%;background:#16a34a;color:#fff;border:none;padding:14px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px}
   .sec{padding:48px 0}
   .sim{background:#0f172a;color:#fff;padding:48px 0}
@@ -65,7 +66,7 @@
       <div>
         <div class="g2">
           <div class="fg"><label>Adınız Soyadınız</label><input type="text" id="ad" placeholder="Örn: Mehmet Demir"></div>
-          <div class="fg"><label>Kaza Tarihi</label><input type="date" id="tarih" value="2026-06-15" oninput="hesapla()"></div>
+          <div class="fg"><label>Kaza Tarihi</label><input type="date" id="tarih" value="2026-06-15" onchange="hesapla()"></div>
         </div>
         <div class="g2">
           <div class="fg"><label>Araç Marka / Model &amp; Yıl</label><input type="text" id="marka" placeholder="Örn: 2022 Renault Megane"></div>
@@ -76,18 +77,19 @@
           <div class="fg"><label>Onarım Sonrası Piyasa Değeri (TL)</label><input type="number" id="degerSonrasi" value="1110000" oninput="hesapla()"></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Hasar Boyutu (Ek-1 Katsayısı)</label><select id="hasar" onchange="hesapla()"><option value="0.50">Hafif Hasar (Boya / Küçük Onarım)</option><option value="0.75" selected>Orta Hasar (Parça Değişimi Var)</option><option value="0.90">Ağır Kaporta Hasarı (Pert Hariç)</option></select></div>
-          <div class="fg"><label>Haklılık (Karşı Kusur) Oranı</label><select id="kusur" onchange="hesapla()"><option value="100" selected>%100 Haklıyım</option><option value="75">%75 Haklıyım</option><option value="50">%50 Haklıyım</option></select></div>
+          <div class="fg"><label>Hasar Boyutu (Ek-1 Katsayısı)</label><select id="hasar" onchange="hesapla()"><option value="0.50">Hafif Hasar (Boya / Küçük Onarım)</option><option value="0.75" selected>Orta Hasar (Parça Değişimi Var)</option><option value="0.90">Ağır Kaporta Hasarı</option></select></div>
+          <div class="fg"><label>Karşı Tarafın Kusur Oranı</label><select id="kusur" onchange="hesapla()"><option value="100" selected>%100 Karşı Taraf Kusurlu</option><option value="75">%75 Karşı Taraf Kusurlu</option><option value="50">%50 Karşı Taraf Kusurlu</option><option value="0">%0 (Tam Kusurluyum)</option></select></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Araç Türü &amp; Yatış Süresi (Gün)</label><input type="number" id="gun" value="10" oninput="hesapla()"></div>
-          <div class="fg"><label>Günlük Kazanç / Mahrumiyet (TL)</label><input type="number" id="gunluk" value="2000" oninput="hesapla()"></div>
+          <div class="fg"><label>Araç Pert / Önceki Hasar Durumu</label><select id="durum" onchange="hesapla()"><option value="uygun" selected>Normal Onarım (Pert Değil)</option><option value="pert">Araç Pert (Tam Hasar)</option><option value="ayni_parca">Aynı Parçada Önceki Hasar Var</option></select></div>
+          <div class="fg"><label>Yatış (Gün) &amp; Günlük Kazanç (TL)</label><div style="display:flex;gap:6px"><input type="number" id="gun" value="10" style="width:45%" oninput="hesapla()"><input type="number" id="gunluk" value="2000" style="width:55%" oninput="hesapla()"></div></div>
         </div>
         <button type="button" class="btn-main" onclick="hesapla()">HESAPLA</button>
       </div>
       <div class="res">
         <div>
           <h3>Tahmini Tazminat Özeti</h3>
+          <div id="uyariKutusu" class="uyari"></div>
           <div class="r-line"><span>İkinci El Piyasa Farkı:</span><strong id="sonucPiyasa">90.000 ₺</strong></div>
           <div class="r-line"><span>Ek-1 Formül Tutarı:</span><strong id="sonucEk1" style="color:#cbd5e1">102.600 ₺</strong></div>
           <div class="r-line"><span>Gün / Kazanç Kaybı (<span id="sonucGun">10</span> Gün):</span><strong id="sonucKazanc" style="color:#38bdf8">20.000 ₺</strong></div>
@@ -126,18 +128,3 @@
     <div class="g3">
       <div class="card"><h3>Araç Değer Kaybı</h3><p>Kaza sonrası onarım gören aracınızın ikinci el piyasa değerindeki düşüşün sigortadan tahsili.</p></div>
       <div class="card"><h3>Ticari Kazanç &amp; Gün Kaybı</h3><p>Taksi, servis, kamyon ve hususi araçların serviste yattığı her gün için kazanç ve mahrumiyet bedeli.</p></div>
-      <div class="card"><h3>Adli Kusur Oranı İtirazı</h3><p>Hatalı kaza tespit tutanaklarına karşı kamera kayıtları ve çarpışma fiziğiyle hazırlanan teknik rapor.</p></div>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap">© 2026 Adli Trafik Uzmanı Levent Oğuz • Tel: 0545 689 69 64</div></footer>
-
-<script>
-function waAc(metin){
-  window.open("https://wa.me" + encodeURIComponent(metin), "_blank");
-}
-function waDirekt(){
-  waAc("Merhaba Levent Bey, trafik kazasi dosyam hakkinda uzman gorusu almak istiyorum.");
-}
-function hesapla(){
