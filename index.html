@@ -81,6 +81,34 @@ function hesaplaDegerKaybi(veri) {
 
     ek1Sonuc = veri.kazaOncesiDeger * 0.19 * veri.hasarKatsayi * kmKatsayi * kusurCarpani;
   }
+function hesaplaDegerKaybi(veri) {
+  const esikTarih = new Date('2026-07-01');
+  const kazaTarihi = new Date(veri.kazaTarihi);
+  const kusurCarpani = veri.kusurOrani / 100;
+
+  if (veri.pertMi || veri.kusurOrani <= 0 || veri.oncekiHasar === 'ayni_parca') {
+    return { durum: 'uygun_degil', mesaj: 'Belirtilen şartlarda değer kaybı talep edilemez.' };
+  }
+
+  // Güncel Usul: İkinci El Piyasa Farkı
+  const piyasaFarki = Math.max(0, veri.kazaOncesiDeger - veri.onarimSonrasiDeger) * kusurCarpani;
+
+  // 01.07.2026 Öncesi ise Ek-1 Karşılaştırması
+  let ek1Sonuc = null;
+  if (kazaTarihi < esikTarih && veri.hasarKatsayi && veri.km !== null) {
+    let kmKatsayi = 0.10;
+    if (veri.km < 15000) kmKatsayi = 0.90;
+    else if (veri.km < 30000) kmKatsayi = 0.80;
+    else if (veri.km < 45000) kmKatsayi = 0.60;
+    else if (veri.km < 60000) kmKatsayi = 0.40;
+    else if (veri.km < 75000) kmKatsayi = 0.30;
+    else if (veri.km < 150000) kmKatsayi = 0.20;
+
+    ek1Sonuc = veri.kazaOncesiDeger * 0.19 * veri.hasarKatsayi * kmKatsayi * kusurCarpani;
+  }
+
+  return { piyasaFarki, ek1Sonuc };
+}
 
   return { piyasaFarki, ek1Sonuc };
 }
