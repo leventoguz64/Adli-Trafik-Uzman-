@@ -18,10 +18,10 @@
   .badge{width:40px;height:40px;background:#0b132b;color:#f59e0b;border:2px solid #f59e0b;border-radius:8px;display:flex;align-items:center;justify-content:center}
   nav{display:flex;gap:18px;font-size:14px;font-weight:700}
   .wa-btn{background:#16a34a;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer}
-  .hero{background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;padding:42px 0}
-  .hero h1{text-align:center;font-size:31px;margin-bottom:8px}
+  .hero{background:linear-gradient(135deg,#0b132b,#1c2541);color:#fff;padding:38px 0}
+  .hero h1{text-align:center;font-size:30px;margin-bottom:8px}
   .hero h1 span{color:#f59e0b}
-  .hero p.sub{text-align:center;color:#cbd5e1;margin-bottom:24px;font-size:15px}
+  .hero p.sub{text-align:center;color:#cbd5e1;margin-bottom:22px;font-size:15px}
   .box{background:#fff;color:#1e293b;border-radius:14px;padding:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;box-shadow:0 15px 35px rgba(0,0,0,.3)}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .fg{margin-bottom:10px}
@@ -35,8 +35,8 @@
   .r-tot{display:flex;justify-content:space-between;padding:12px 0;font-size:16px;font-weight:700}
   .r-tot strong{color:#4ade80;font-size:24px}
   .btn-wa-big{width:100%;background:#16a34a;color:#fff;border:none;padding:14px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px}
-  .sec{padding:50px 0}
-  .sim{background:#0f172a;color:#fff;padding:50px 0}
+  .sec{padding:48px 0}
+  .sim{background:#0f172a;color:#fff;padding:48px 0}
   .sim-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
   @keyframes mA{0%{transform:translateX(-110px)}45%,100%{transform:translateX(0)}}
   @keyframes mB{0%{transform:translateY(100px)}45%,100%{transform:translateY(0)}}
@@ -50,103 +50,48 @@
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><div>Adli Trafik Teknik Analizi & Bilirkişi Standartlarında Raporlama</div><div>Tel: <a href="tel:+905456896964" style="color:#f59e0b;font-weight:700">0545 689 69 64</a></div></div></div>
+<div class="top"><div class="wrap"><div>Adli Trafik Teknik Analizi &amp; Bilirkişi Standartlarında Raporlama</div><div>Tel: <a href="tel:+905456896964" style="color:#f59e0b;font-weight:700">0545 689 69 64</a></div></div></div>
 <header><div class="wrap nav">
   <a href="#" class="logo"><div class="badge">LO</div><div>LEVENT OĞUZ<br><small style="color:#3a506b;font-size:11px">ADLİ TRAFİK UZMANI</small></div></a>
   <nav><a href="#hesapla">Değer Kaybı Hesapla</a><a href="#animasyon">Kaza Simülasyonu</a><a href="#hizmetler">Hizmetlerimiz</a></nav>
   <button type="button" class="wa-btn" onclick="waDirekt()">WhatsApp Hattı</button>
 </div></header>
-function hesaplaDegerKaybi(veri) {
-  const esikTarih = new Date('2026-07-01');
-  const kazaTarihi = new Date(veri.kazaTarihi);
-  const kusurCarpani = veri.kusurOrani / 100;
-
-  if (veri.pertMi || veri.kusurOrani <= 0 || veri.oncekiHasar === 'ayni_parca') {
-    return { durum: 'uygun_degil', mesaj: 'Belirtilen şartlarda değer kaybı talep edilemez.' };
-  }
-
-  // Güncel Usul: İkinci El Piyasa Farkı
-  const piyasaFarki = Math.max(0, veri.kazaOncesiDeger - veri.onarimSonrasiDeger) * kusurCarpani;
-
-  // 01.07.2026 Öncesi ise Ek-1 Karşılaştırması
-  let ek1Sonuc = null;
-  if (kazaTarihi < esikTarih && veri.hasarKatsayi && veri.km !== null) {
-    let kmKatsayi = 0.10;
-    if (veri.km < 15000) kmKatsayi = 0.90;
-    else if (veri.km < 30000) kmKatsayi = 0.80;
-    else if (veri.km < 45000) kmKatsayi = 0.60;
-    else if (veri.km < 60000) kmKatsayi = 0.40;
-    else if (veri.km < 75000) kmKatsayi = 0.30;
-    else if (veri.km < 150000) kmKatsayi = 0.20;
-
-    ek1Sonuc = veri.kazaOncesiDeger * 0.19 * veri.hasarKatsayi * kmKatsayi * kusurCarpani;
-  }
-function hesaplaDegerKaybi(veri) {
-  const esikTarih = new Date('2026-07-01');
-  const kazaTarihi = new Date(veri.kazaTarihi);
-  const kusurCarpani = veri.kusurOrani / 100;
-
-  if (veri.pertMi || veri.kusurOrani <= 0 || veri.oncekiHasar === 'ayni_parca') {
-    return { durum: 'uygun_degil', mesaj: 'Belirtilen şartlarda değer kaybı talep edilemez.' };
-  }
-
-  // Güncel Usul: İkinci El Piyasa Farkı
-  const piyasaFarki = Math.max(0, veri.kazaOncesiDeger - veri.onarimSonrasiDeger) * kusurCarpani;
-
-  // 01.07.2026 Öncesi ise Ek-1 Karşılaştırması
-  let ek1Sonuc = null;
-  if (kazaTarihi < esikTarih && veri.hasarKatsayi && veri.km !== null) {
-    let kmKatsayi = 0.10;
-    if (veri.km < 15000) kmKatsayi = 0.90;
-    else if (veri.km < 30000) kmKatsayi = 0.80;
-    else if (veri.km < 45000) kmKatsayi = 0.60;
-    else if (veri.km < 60000) kmKatsayi = 0.40;
-    else if (veri.km < 75000) kmKatsayi = 0.30;
-    else if (veri.km < 150000) kmKatsayi = 0.20;
-
-    ek1Sonuc = veri.kazaOncesiDeger * 0.19 * veri.hasarKatsayi * kmKatsayi * kusurCarpani;
-  }
-
-  return { piyasaFarki, ek1Sonuc };
-}
-
-  return { piyasaFarki, ek1Sonuc };
-}
 
 <section id="hesapla" class="hero">
   <div class="wrap">
     <h1>Aracınızın <span>Değer Kaybını</span> ve <span>Gün Kazanç Kaybını</span> Hesaplayın</h1>
-    <p class="sub">Model yılınızı, kilometrenizi ve yatış gününüzü girip hesaplayın; uzman görüşü için tek tıkla WhatsApp'a gönderin.</p>
+    <p class="sub">Güncel piyasa farkı ve Ek-1 kriterlerine göre hesaplayın; uzman görüşü için tek tıkla WhatsApp'a gönderin.</p>
     <div class="box">
       <div>
         <div class="g2">
           <div class="fg"><label>Adınız Soyadınız</label><input type="text" id="ad" placeholder="Örn: Mehmet Demir"></div>
-          <div class="fg"><label>Araç Kullanım Türü</label><select id="tur" onchange="turDegis()"><option value="Hususi Otomobil">Hususi Otomobil</option><option value="Ticari Araç">Ticari Araç (Taksi, Servis, Kamyon)</option></select></div>
+          <div class="fg"><label>Kaza Tarihi</label><input type="date" id="tarih" value="2026-06-15" oninput="hesapla()"></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Araç Marka / Model</label><input type="text" id="marka" placeholder="Örn: Renault Megane"></div>
-          <div class="fg"><label>Model Yılı</label><input type="number" id="yil" value="2021" oninput="hesapla()"></div>
+          <div class="fg"><label>Araç Marka / Model &amp; Yıl</label><input type="text" id="marka" placeholder="Örn: 2022 Renault Megane"></div>
+          <div class="fg"><label>Araç Kilometresi (KM)</label><input type="number" id="km" value="42000" oninput="hesapla()"></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Araç Kilometresi (KM)</label><input type="number" id="km" value="65000" oninput="hesapla()"></div>
-          <div class="fg"><label>Piyasa Değeri (TL)</label><input type="number" id="deger" value="1100000" oninput="hesapla()"></div>
+          <div class="fg"><label>Kaza Öncesi Piyasa Değeri (TL)</label><input type="number" id="degerOncesi" value="1200000" oninput="hesapla()"></div>
+          <div class="fg"><label>Onarım Sonrası Piyasa Değeri (TL)</label><input type="number" id="degerSonrasi" value="1110000" oninput="hesapla()"></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Hasar Boyutu</label><select id="hasar" onchange="hesapla()"><option value="0.04">Hafif (1-2 Parça Boya)</option><option value="0.075" selected>Orta (Parça Değişimi Var)</option><option value="0.12">Ağır Hasar</option></select></div>
-          <div class="fg"><label>Haklılık Oranınız</label><select id="kusur" onchange="hesapla()"><option value="1" selected>%100 Haklıyım</option><option value="0.75">%75 Haklıyım</option><option value="0.5">%50 Haklıyım</option></select></div>
+          <div class="fg"><label>Hasar Boyutu (Ek-1 Katsayısı)</label><select id="hasar" onchange="hesapla()"><option value="0.50">Hafif Hasar (Boya / Küçük Onarım)</option><option value="0.75" selected>Orta Hasar (Parça Değişimi Var)</option><option value="0.90">Ağır Kaporta Hasarı (Pert Hariç)</option></select></div>
+          <div class="fg"><label>Haklılık (Karşı Kusur) Oranı</label><select id="kusur" onchange="hesapla()"><option value="100" selected>%100 Haklıyım</option><option value="75">%75 Haklıyım</option><option value="50">%50 Haklıyım</option></select></div>
         </div>
         <div class="g2">
-          <div class="fg"><label>Serviste Yatış (Gün)</label><input type="number" id="gun" value="10" oninput="hesapla()"></div>
-          <div class="fg"><label id="gunLbl">Günlük Mahrumiyet Bedeli (TL)</label><input type="number" id="gunluk" value="1500" oninput="hesapla()"></div>
+          <div class="fg"><label>Araç Türü &amp; Yatış Süresi (Gün)</label><input type="number" id="gun" value="10" oninput="hesapla()"></div>
+          <div class="fg"><label>Günlük Kazanç / Mahrumiyet (TL)</label><input type="number" id="gunluk" value="2000" oninput="hesapla()"></div>
         </div>
         <button type="button" class="btn-main" onclick="hesapla()">HESAPLA</button>
       </div>
       <div class="res">
         <div>
           <h3>Tahmini Tazminat Özeti</h3>
-          <div class="r-line"><span>Araç Değer Kaybı:</span><strong id="sonucDeger">61.875 ₺</strong></div>
-          <div class="r-line"><span>Gün / Kazanç Kaybı (<span id="sonucGun">10</span> Gün):</span><strong id="sonucKazanc" style="color:#38bdf8">15.000 ₺</strong></div>
-          <div class="r-tot"><span>Toplam Tahmini Alacak:</span><strong id="sonucToplam">76.875 ₺</strong></div>
+          <div class="r-line"><span>İkinci El Piyasa Farkı:</span><strong id="sonucPiyasa">90.000 ₺</strong></div>
+          <div class="r-line"><span>Ek-1 Formül Tutarı:</span><strong id="sonucEk1" style="color:#cbd5e1">102.600 ₺</strong></div>
+          <div class="r-line"><span>Gün / Kazanç Kaybı (<span id="sonucGun">10</span> Gün):</span><strong id="sonucKazanc" style="color:#38bdf8">20.000 ₺</strong></div>
+          <div class="r-tot"><span>Toplam Tahmini Alacak:</span><strong id="sonucToplam">110.000 ₺</strong></div>
           <p style="font-size:11px;color:#94a3b8;margin-top:6px">* Ön bilgilendirme amaçlıdır. Kesin ekspertiz ve kusur analizi için uzman görüşü alınız.</p>
         </div>
         <div>
@@ -162,7 +107,7 @@ function hesaplaDegerKaybi(veri) {
   <div class="wrap sim-g">
     <div>
       <span style="color:#f59e0b;font-size:12px;font-weight:800">ADLİ TRAFİK ANALİZİ</span>
-      <h2 style="font-size:26px;margin:6px 0 12px">Kaza Yeniden Canlandırma & Kusur Tespiti</h2>
+      <h2 style="font-size:26px;margin:6px 0 12px">Kaza Yeniden Canlandırma &amp; Kusur Tespiti</h2>
       <p style="color:#cbd5e1;font-size:14px">Fren izleri, çarpışma açısı ve ilk temas noktası bilimsel olarak incelenerek hatalı Tramer kusur oranlarına karşı uzman raporu hazırlanır.</p>
     </div>
     <svg viewBox="0 0 400 220" style="width:100%;background:#1e293b;border-radius:12px">
@@ -170,17 +115,17 @@ function hesaplaDegerKaybi(veri) {
       <g class="aA"><rect x="135" y="92" width="46" height="20" rx="4" fill="#3b82f6"/></g>
       <g class="aB"><rect x="202" y="114" width="20" height="46" rx="4" fill="#f59e0b"/></g>
       <g class="aF"><circle cx="195" cy="112" r="14" fill="rgba(239,68,68,.5)"/><circle cx="195" cy="112" r="6" fill="#ef4444"/></g>
-      <text x="14" y="22" fill="#fcd34d" font-size="11" font-weight="bold">KAVŞAK ÇARPIŞMA & DARBE NOKTASI SİMÜLASYONU</text>
+      <text x="14" y="22" fill="#fcd34d" font-size="11" font-weight="bold">KAVŞAK ÇARPIŞMA &amp; DARBE NOKTASI SİMÜLASYONU</text>
     </svg>
   </div>
 </section>
 
 <section id="hizmetler" class="sec">
   <div class="wrap">
-    <h2 style="text-align:center;color:#0b132b;font-size:28px">Hizmetlerimiz & Uzmanlık Alanlarımız</h2>
+    <h2 style="text-align:center;color:#0b132b;font-size:28px">Hizmetlerimiz &amp; Uzmanlık Alanlarımız</h2>
     <div class="g3">
       <div class="card"><h3>Araç Değer Kaybı</h3><p>Kaza sonrası onarım gören aracınızın ikinci el piyasa değerindeki düşüşün sigortadan tahsili.</p></div>
-      <div class="card"><h3>Ticari Kazanç & Gün Kaybı</h3><p>Taksi, servis, kamyon ve hususi araçların serviste yattığı her gün için kazanç ve mahrumiyet bedeli.</p></div>
+      <div class="card"><h3>Ticari Kazanç &amp; Gün Kaybı</h3><p>Taksi, servis, kamyon ve hususi araçların serviste yattığı her gün için kazanç ve mahrumiyet bedeli.</p></div>
       <div class="card"><h3>Adli Kusur Oranı İtirazı</h3><p>Hatalı kaza tespit tutanaklarına karşı kamera kayıtları ve çarpışma fiziğiyle hazırlanan teknik rapor.</p></div>
     </div>
   </div>
@@ -189,12 +134,10 @@ function hesaplaDegerKaybi(veri) {
 <footer><div class="wrap">© 2026 Adli Trafik Uzmanı Levent Oğuz • Tel: 0545 689 69 64</div></footer>
 
 <script>
-function waAc(m){
-  var u = "https://whatsapp.com" + encodeURIComponent(m);
-  window.open(u, "_blank");
+function waAc(metin){
+  window.open("https://wa.me" + encodeURIComponent(metin), "_blank");
 }
 function waDirekt(){
   waAc("Merhaba Levent Bey, trafik kazasi dosyam hakkinda uzman gorusu almak istiyorum.");
 }
-function turDegis(){
-  var t = document.getElementById("tur").value;
+function hesapla(){
